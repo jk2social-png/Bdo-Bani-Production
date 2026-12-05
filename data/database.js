@@ -588,7 +588,7 @@ window.BDO_INITIAL_DATA = {
       "origCost": 2,
       "approvedCapex": 2,
       "aaaCost": 2,
-      "allotmentCost": 1.24,
+      "allotmentCost": 0,
       "fundsReleased": 1,
       "actualExpdtAllotment": 0,
       "actualExpdtContingency": 0,
@@ -598,7 +598,9 @@ window.BDO_INITIAL_DATA = {
       "physicalStatus": "In Progress",
       "startDate": "2026-11-13",
       "completionDate": "",
-      "reasonNotCompleted": ""
+      "reasonNotCompleted": "",
+      "allotmentStatus": "Allotment Pending / Under Process",
+      "allotmentNote": "Pending Allotment (Official Meeting Abstract)"
     },
     {
       "sno": 15,
@@ -2740,7 +2742,7 @@ window.BDO_INITIAL_DATA = {
       "origCost": 25,
       "approvedCapex": 25,
       "aaaCost": 25,
-      "allotmentCost": 14.165,
+      "allotmentCost": 14.17,
       "fundsReleased": 12.5,
       "actualExpdtAllotment": 0,
       "actualExpdtContingency": 0,
@@ -5284,8 +5286,8 @@ window.BDO_INITIAL_DATA = {
         "notStarted": 0,
         "dispute": 0,
         "approvedCost": 25,
-        "allotedCost": 14.165,
-        "savings": 10.835,
+        "allotedCost": 14.17,
+        "savings": 10.83,
         "availability": 12.5,
         "beamsExpdt": 0
       },

@@ -447,7 +447,7 @@ const server = http.createServer(async (req, res) => {
 
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
-    console.log(`[Server] Port ${PORT} already active, using existing server process.`);
+    /* console.log(`[Server] Port ${PORT} already active, using existing server process.`); */
   } else {
     console.error('[Server] Error:', err);
   }
@@ -455,9 +455,9 @@ server.on('error', (err) => {
 
 server.listen(PORT, () => {
   const url = `http://localhost:${PORT}`;
-  console.log(`=======================================================`);
-  console.log(`  🚀 BDO BANI INTEGRATED WORKS PORTAL & BACKEND ACTIVE`);
-  console.log(`  🌐 Server running at: ${url}`);
-  console.log(`  📡 REST API available at: ${url}/api/data & ${url}/api/kathua-sync`);
-  console.log(`=======================================================`);
+  /* console.log(`=======================================================`); */
+  /* console.log(`  🚀 BDO BANI INTEGRATED WORKS PORTAL & BACKEND ACTIVE`); */
+  /* console.log(`  🌐 Server running at: ${url}`); */
+  /* console.log(`  📡 REST API available at: ${url}/api/data & ${url}/api/kathua-sync`); */
+  /* console.log(`=======================================================`); */
 });
