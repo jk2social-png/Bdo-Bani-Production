@@ -1832,7 +1832,31 @@ body.portal-locked #top-nav-sticky-wrapper {
 }
 
 .bdo-desktop-app #navbar > div {
-  padding-right: 145px !important; /* Elegant right padding so action buttons & Sign Out never touch or overlap window controls */
+  padding-top: 24px !important;
+  padding-bottom: 10px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  max-width: 100% !important;
+}
+
+@media (min-width: 1024px) {
+  #navbar > div {
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+  }
+  #navbar h1 {
+    font-size: clamp(15px, 1.35vw, 23px) !important;
+    white-space: nowrap !important;
+  }
+  #navbar #action-buttons {
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+  #navbar #action-buttons button {
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+    white-space: nowrap !important;
+  }
 }
 
 /* ==========================================================
