@@ -290,7 +290,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // API ROUTE 6c: GET /api/sheet2-dcb-sheet (Live Fetch Sheet #2 Daily Expdtt DCB Kathua Google Sheet - All 4 Sheets)
+  // API ROUTE 6c: GET /api/sheet2-dcb-sheet (Live Fetch Sheet #2 Daily Expdtt DCB Kathua Google Sheet - All Sheets Dynamically)
   if (reqPath === '/api/sheet2-dcb-sheet' && req.method === 'GET') {
     try {
       const gUrl = 'https://docs.google.com/spreadsheets/d/1RaKzdz9wSCQaQdtjxIsPcZO2e4Pw9Od2USq39KQWeZg/export?format=xlsx';
@@ -311,10 +311,26 @@ const server = http.createServer(async (req, res) => {
 
       const buf = await fetchXLSXBuffer(gUrl);
       const wb = XLSX.read(buf, { type: 'buffer' });
-      const expdtNewRows = XLSX.utils.sheet_to_json(wb.Sheets['Expdt (NEW Works)'] || {}, { header: 1 });
-      const expdtOngoingRows = XLSX.utils.sheet_to_json(wb.Sheets['Expdt (Ongoing- Works)'] || {}, { header: 1 });
-      const dcbMeetingOngoingRows = XLSX.utils.sheet_to_json(wb.Sheets[' DCB Meeting (14-11-2026 ONGOIN'] || wb.Sheets[wb.SheetNames[0]] || {}, { header: 1 });
-      const dcbMeetingNewRows = XLSX.utils.sheet_to_json(wb.Sheets['DCB Meeting (14-11-2026 NEW WOR'] || wb.Sheets[wb.SheetNames[1]] || {}, { header: 1 });
+      const findSheet = (includes, excludes = []) => {
+        const matchName = wb.SheetNames.find(n => {
+          const low = String(n || '').toLowerCase();
+          return includes.every(k => low.includes(k)) && excludes.every(k => !low.includes(k));
+        });
+        return matchName ? { name: matchName, sheet: wb.Sheets[matchName] } : { name: '', sheet: {} };
+      };
+      const expNewMeta = findSheet(['expdt', 'new']);
+      const expOngMeta = findSheet(['expdt', 'ongoing']);
+      const meetOngMeta = findSheet(['meeting', 'ongoin']);
+      const meetNewMeta = findSheet(['meeting', 'new']);
+      let stPlanMeta = findSheet(['st', 'plan'], ['workwise']);
+      if (!stPlanMeta.name) stPlanMeta = findSheet(['ut', 'capex'], ['workwise']);
+      const workwiseStMeta = findSheet(['workwise', 'st']).name ? findSheet(['workwise', 'st']) : findSheet(['workwise']);
+      const expdtNewRows = XLSX.utils.sheet_to_json(expNewMeta.sheet, { header: 1, defval: null });
+      const expdtOngoingRows = XLSX.utils.sheet_to_json(expOngMeta.sheet, { header: 1, defval: null });
+      const dcbMeetingOngoingRows = XLSX.utils.sheet_to_json(meetOngMeta.sheet, { header: 1, defval: null });
+      const dcbMeetingNewRows = XLSX.utils.sheet_to_json(meetNewMeta.sheet, { header: 1, defval: null });
+      const utCapexStPlanRows = XLSX.utils.sheet_to_json(stPlanMeta.sheet, { header: 1, defval: null });
+      const workwiseStPlanRows = XLSX.utils.sheet_to_json(workwiseStMeta.sheet, { header: 1, defval: null });
 
       res.writeHead(200, {
         'Content-Type': 'application/json',
@@ -322,10 +338,21 @@ const server = http.createServer(async (req, res) => {
       });
       res.end(JSON.stringify({
         success: true,
+        sheetNames: wb.SheetNames,
+        matchedSheets: {
+          expdtNew: expNewMeta.name,
+          expdtOngoing: expOngMeta.name,
+          dcbMeetingOngoing: meetOngMeta.name,
+          dcbMeetingNew: meetNewMeta.name,
+          utCapexStPlan: stPlanMeta.name,
+          workwiseStPlan: workwiseStMeta.name
+        },
         expdtNewRows,
         expdtOngoingRows,
         dcbMeetingOngoingRows,
-        dcbMeetingNewRows
+        dcbMeetingNewRows,
+        utCapexStPlanRows,
+        workwiseStPlanRows
       }));
     } catch (e) {
       res.writeHead(500, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });

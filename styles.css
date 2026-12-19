@@ -1804,12 +1804,18 @@ html, body {
 #bdo-login-overlay {
   position: fixed !important;
   inset: 0 !important;
+  z-index: 99990 !important;
   width: 100vw !important;
   height: 100vh !important;
   min-width: 100vw !important;
   min-height: 100vh !important;
   background: radial-gradient(circle at 50% 20%, #0d1b3e 0%, #060d1e 60%, #020617 100%) !important;
   overflow-y: auto !important;
+}
+
+html.portal-locked #top-nav-sticky-wrapper,
+body.portal-locked #top-nav-sticky-wrapper {
+  display: none !important;
 }
 
 .bdo-desktop-app #navbar {
