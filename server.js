@@ -231,6 +231,9 @@ const server = http.createServer(async (req, res) => {
             if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
               return fetchXLSXBuffer(res.headers.location).then(resolve).catch(reject);
             }
+            if (res.statusCode >= 400) {
+              return reject(new Error('HTTP ' + res.statusCode));
+            }
             const chunks = [];
             res.on('data', c => chunks.push(c));
             res.on('end', () => resolve(Buffer.concat(chunks)));
@@ -267,6 +270,9 @@ const server = http.createServer(async (req, res) => {
             if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
               return fetchXLSXBuffer(res.headers.location).then(resolve).catch(reject);
             }
+            if (res.statusCode >= 400) {
+              return reject(new Error('HTTP ' + res.statusCode));
+            }
             const chunks = [];
             res.on('data', c => chunks.push(c));
             res.on('end', () => resolve(Buffer.concat(chunks)));
@@ -301,6 +307,9 @@ const server = http.createServer(async (req, res) => {
           https.get(targetUrl, res => {
             if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
               return fetchXLSXBuffer(res.headers.location).then(resolve).catch(reject);
+            }
+            if (res.statusCode >= 400) {
+              return reject(new Error('HTTP ' + res.statusCode));
             }
             const chunks = [];
             res.on('data', c => chunks.push(c));
@@ -372,6 +381,9 @@ const server = http.createServer(async (req, res) => {
           https.get(targetUrl, res => {
             if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
               return fetchXLSXBuffer(res.headers.location).then(resolve).catch(reject);
+            }
+            if (res.statusCode >= 400) {
+              return reject(new Error('HTTP ' + res.statusCode));
             }
             const chunks = [];
             res.on('data', c => chunks.push(c));
