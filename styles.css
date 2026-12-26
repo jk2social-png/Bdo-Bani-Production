@@ -2263,8 +2263,9 @@ html, body {
   -webkit-backdrop-filter: blur(4px) !important;
 }
 
-/* Master View: 9 Scheme Cards Compact Single-Row Layout */
-.master-scheme-cards-grid {
+/* Master View & Dynamic Report: 15 Scheme Cards 2-Line Layout (8 + 7 on Desktop) */
+.master-scheme-cards-grid,
+.daily-bani-schemes-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 8px !important;
@@ -2272,28 +2273,30 @@ html, body {
 }
 
 @media (min-width: 640px) {
-  .master-scheme-cards-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  .master-scheme-cards-grid,
+  .daily-bani-schemes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 8px !important;
   }
 }
 
 @media (min-width: 1120px) {
-  .master-scheme-cards-grid {
-    grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+  .master-scheme-cards-grid,
+  .daily-bani-schemes-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
     gap: 8px !important;
   }
 }
 
 .master-scheme-card {
-  min-height: 70px !important;
+  min-height: 76px !important;
   height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
 }
 
-/* Dynamic Report Builder Filter Row (4 or 5 columns when PRI Filter is active) */
+/* Dynamic Report Builder Filter Row (4, 5 or 6 columns when PRI / MLA FY Filters are active) */
 .dynamic-filters-grid {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
@@ -2311,7 +2314,11 @@ html, body {
   .dynamic-filters-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
-  .dynamic-filters-grid.has-pri-filter {
+  .dynamic-filters-grid.has-pri-filter,
+  .dynamic-filters-grid.has-mla-filter {
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+  .dynamic-filters-grid.has-pri-filter.has-mla-filter {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
   }
 }
