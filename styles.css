@@ -2241,3 +2241,24 @@ html, body {
 .executive-abstract-table tbody td {
   border-color: #cbd5e1 !important;
 }
+
+/* Modal & Backdrop Stacking Guard (Overrides sticky headers & metric cards cleanly) */
+#bdo-signout-modal,
+#bdo-guest-permission-modal,
+#bdo-je-permission-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999950 !important;
+  background-color: rgba(2, 6, 23, 0.72) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+#work-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999900 !important;
+  background-color: rgba(15, 23, 42, 0.65) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
