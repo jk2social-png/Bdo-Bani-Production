@@ -2292,3 +2292,26 @@ html, body {
   flex-direction: column !important;
   justify-content: center !important;
 }
+
+/* Dynamic Report Builder Filter Row (4 or 5 columns when PRI Filter is active) */
+.dynamic-filters-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+@media (min-width: 640px) {
+  .dynamic-filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 900px) {
+  .dynamic-filters-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .dynamic-filters-grid.has-pri-filter {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}
