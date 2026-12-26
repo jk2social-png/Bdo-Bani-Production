@@ -2262,3 +2262,33 @@ html, body {
   backdrop-filter: blur(4px) !important;
   -webkit-backdrop-filter: blur(4px) !important;
 }
+
+/* Master View: 9 Scheme Cards Compact Single-Row Layout */
+.master-scheme-cards-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+@media (min-width: 640px) {
+  .master-scheme-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
+
+@media (min-width: 1120px) {
+  .master-scheme-cards-grid {
+    grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
+
+.master-scheme-card {
+  min-height: 70px !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
