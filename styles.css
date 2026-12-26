@@ -178,11 +178,18 @@ body {
 
 /* 1. SCROLL CONTAINERS */
 #mpr-table-scroll-container,
-.capex-abstract-scroll-container,
 .scheme-table-scroll-container {
   overflow-x: auto !important;
   overflow-y: auto !important;
   max-height: calc(100vh - 250px) !important;
+  position: relative !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.capex-abstract-scroll-container {
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  max-height: clamp(320px, calc(100vh - var(--top-nav-height, 148px) - 115px), 64vh) !important;
   position: relative !important;
   -webkit-overflow-scrolling: touch !important;
 }
@@ -271,6 +278,8 @@ body {
   position: sticky !important;
   top: 0 !important;
   z-index: 32 !important;
+  height: 38px !important;
+  min-height: 38px !important;
 }
 
 /* Default navy background for cells in Row 1 that have no specific color class */
@@ -292,7 +301,7 @@ body {
 .capex-abstract-phy-table thead tr:nth-child(2) th,
 .capex-abstract-fin-table thead tr:nth-child(2) th {
   position: sticky !important;
-  top: 34px !important;
+  top: 38px !important;
   z-index: 31 !important;
   background-color: #1e3a8a !important;
   color: #ffffff !important;
