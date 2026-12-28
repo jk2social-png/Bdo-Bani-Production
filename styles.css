@@ -2216,6 +2216,23 @@ body:not(.portal-locked) {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1) !important;
 }
 
+/* Mobile & Android WebView (< 1024px): Do not pin tall multi-row top nav/tab bars
+   so users get the full phone viewport height while scrolling (matches original Android behavior).
+   Table column headers inside scroll containers remain sticky! */
+@media (max-width: 1023px) {
+  #top-nav-sticky-wrapper,
+  .treasury-sticky-controls,
+  .daily-bani-sticky-view-tabs {
+    position: static !important;
+    top: auto !important;
+  }
+
+  .capex-abstract-scroll-container,
+  .treasury-table-scroll-container {
+    max-height: 74vh !important;
+  }
+}
+
 /* Daily Bani Scroll Container for Table 1 (Financial) & Table 2 (Physical) */
 .daily-bani-scroll-container {
   overflow-x: auto !important;
