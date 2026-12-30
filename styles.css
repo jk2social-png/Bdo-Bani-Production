@@ -2425,3 +2425,9 @@ body:not(.portal-locked) {
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
   }
 }
+
+/* Strictly hide mutating/admin-only controls in Read-Only Viewer mode */
+body.role-readonly .admin-edit-only,
+body.role-readonly .action-col {
+  display: none !important;
+}
