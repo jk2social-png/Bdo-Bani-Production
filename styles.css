@@ -1719,13 +1719,10 @@ body {
     text-align: center !important;
   }
 
-  /* JE / TA: 2 Lines Wrap Text (e.g. 'RDD' on line 1, 'Staff' on line 2) */
+  /* JE / TA: Single-line Staff Name */
   .col-jeta {
-    min-width: 72px !important;
-    max-width: 92px !important;
-    white-space: normal !important;
-    word-break: normal !important;
-    overflow-wrap: normal !important;
+    min-width: 112px !important;
+    white-space: nowrap !important;
     text-align: center !important;
     line-height: 1.25 !important;
     font-size: 0.72rem !important;
@@ -2430,4 +2427,19 @@ body:not(.portal-locked) {
 body.role-readonly .admin-edit-only,
 body.role-readonly .action-col {
   display: none !important;
+}
+
+/* Compact Date of Completion header/col width & keep JE / TA Staff Name on single line */
+.master-scheme-table .col-date-comp {
+  width: 86px !important;
+  min-width: 82px !important;
+  max-width: 92px !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+.master-scheme-table .col-jeta {
+  white-space: nowrap !important;
+  min-width: 116px !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
 }
