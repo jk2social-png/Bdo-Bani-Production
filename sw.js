@@ -1,5 +1,5 @@
 // Service Worker for BDO Bani PWA Web App
-const CACHE_NAME = 'bdo-bani-v20261231_v60';
+const CACHE_NAME = 'bdo-bani-v20261231_v61';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
