@@ -2102,7 +2102,7 @@ body:not(.portal-locked) {
   overflow-y: visible !important;
 }
 
-/* Treasury Hub Sticky Controls (Tabs + Search + Scheme Filter Bar) */
+/* Treasury Hub Sticky Controls (Single-Row Desktop, Clean Stack Mobile) */
 .treasury-sticky-controls {
   position: -webkit-sticky !important;
   position: sticky !important;
@@ -2112,6 +2112,40 @@ body:not(.portal-locked) {
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08) !important;
+}
+
+.treasury-controls-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.treasury-scheme-drop-wrap,
+.treasury-sub-select,
+.treasury-search-wrap {
+  width: 100% !important;
+}
+
+@media (min-width: 768px) {
+  .treasury-controls-row {
+    flex-direction: row !important;
+    align-items: center !important;
+  }
+  .treasury-scheme-drop-wrap {
+    width: 260px !important;
+    flex: 0 0 260px !important;
+  }
+  .treasury-sub-select {
+    width: auto !important;
+    min-width: 220px !important;
+    flex: 0 0 auto !important;
+  }
+  .treasury-search-wrap {
+    width: auto !important;
+    flex: 1 1 0% !important;
+    min-width: 200px !important;
+  }
 }
 
 /* Treasury Bills & Audit Ledger Scrollable Table with Fixed Title Banner & Column Headers */
